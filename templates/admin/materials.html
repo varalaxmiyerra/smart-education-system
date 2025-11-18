@@ -1,0 +1,110 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Materials - Smart Education System{% endblock %}
+
+{% block page_title %}Materials Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Upload New Material</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Title</label>
+                                <input type="text" class="form-control" id="title" name="title" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="file" class="form-label">File</label>
+                                <input type="file" class="form-control" id="file" name="file" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="related_course" class="form-label">Related Course</label>
+                                <select class="form-select" id="related_course" name="related_course" required>
+                                    <option value="">Select a course</option>
+                                    {% for course in courses %}
+                                        <option value="{{ course.id }}">{{ course.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Material</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>All Materials</h5>
+            </div>
+            <div class="card-body">
+                {% if materials %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>File</th>
+                                    <th>Related Course</th>
+                                    <th>Upload Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for material in materials %}
+                                    <tr>
+                                        <td>{{ material.title }}</td>
+                                        <td>
+                                            <a href="{{ material.file.url }}" target="_blank">{{ material.file.name|truncatewords:3 }}</a>
+                                        </td>
+                                        <td>{{ material.related_course.name }}</td>
+                                        <td>{{ material.upload_date|date:"M d, Y" }}</td>
+                                        <td>
+                                            {% if material.approved %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% else %}
+                                                <span class="badge bg-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{{ material.file.url }}" class="btn btn-sm btn-primary" target="_blank">View</a>
+                                            {% if not material.approved %}
+                                                <form method="post" style="display: inline;">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="approve_material" value="{{ material.id }}">
+                                                    <button type="submit" class="btn btn-sm btn-warning">Approve</button>
+                                                </form>
+                                            {% endif %}
+                                            <a href="#" class="btn btn-sm btn-danger delete-btn">Delete</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>No materials found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

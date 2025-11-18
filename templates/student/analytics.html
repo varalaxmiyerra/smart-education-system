@@ -1,0 +1,388 @@
+{% extends 'student/base.html' %}
+
+{% block title %}Analytics - Student Panel{% endblock %}
+
+{% block page_title %}Learning Analytics{% endblock %}
+
+{% block content %}
+<style>
+    .stat-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .section-header {
+        border-bottom: 3px solid #085c43;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #085c43;
+    }
+    
+    .progress-stat {
+        margin-bottom: 20px;
+    }
+    
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+    }
+    
+    .progress {
+        height: 10px;
+        border-radius: 5px;
+    }
+    
+    .achievement-badge {
+        background: linear-gradient(135deg, #085c43 0%, #2b2c2c 100%);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 30px;
+        font-weight: 600;
+        margin: 5px;
+        display: inline-block;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Performance Statistics</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Your learning performance metrics.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary mb-3">
+                            <div class="card-header">Enrolled Courses</div>
+                            <div class="card-body">
+                                <h5 class="card-title">4</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success mb-3">
+                            <div class="card-header">Completed</div>
+                            <div class="card-body">
+                                <h5 class="card-title">2</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning mb-3">
+                            <div class="card-header">In Progress</div>
+                            <div class="card-body">
+                                <h5 class="card-title">2</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info mb-3">
+                            <div class="card-header">Avg. Grade</div>
+                            <div class="card-body">
+                                <h5 class="card-title">85%</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line me-2"></i>Learning Progress</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Track your learning progress over time.</p>
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-pie me-2"></i>Course Distribution</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Distribution of your enrolled courses.</p>
+                <div class="chart-container">
+                    <canvas id="courseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-tasks me-2"></i>Course Progress</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Python Programming</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 75%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Web Development</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 90%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Data Science</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 60%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>JavaScript Basics</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 40%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-chalkboard-teacher me-2"></i>Top Performing Trainers</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Highest rated trainers on the platform.</p>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Trainer</th>
+                                <th>Course</th>
+                                <th>Rating</th>
+                                <th>Students</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Sarah Johnson</td>
+                                <td>Python Programming</td>
+                                <td>
+                                    <span class="badge bg-success">4.9</span>
+                                </td>
+                                <td>1,250</td>
+                            </tr>
+                            <tr>
+                                <td>Prof. Michael Smith</td>
+                                <td>Web Development</td>
+                                <td>
+                                    <span class="badge bg-success">4.8</span>
+                                </td>
+                                <td>980</td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Emily Davis</td>
+                                <td>Data Science</td>
+                                <td>
+                                    <span class="badge bg-success">4.7</span>
+                                </td>
+                                <td>875</td>
+                            </tr>
+                            <tr>
+                                <td>Mr. James Wilson</td>
+                                <td>JavaScript Basics</td>
+                                <td>
+                                    <span class="badge bg-warning">4.5</span>
+                                </td>
+                                <td>760</td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Robert Brown</td>
+                                <td>AI Fundamentals</td>
+                                <td>
+                                    <span class="badge bg-warning">4.4</span>
+                                </td>
+                                <td>650</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-award me-2"></i>Achievements</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Your learning milestones and accomplishments.</p>
+                
+                <div class="text-center">
+                    <div class="achievement-badge">
+                        <i class="fas fa-medal me-2"></i>Fast Learner
+                    </div>
+                    <div class="achievement-badge">
+                        <i class="fas fa-star me-2"></i>Top Performer
+                    </div>
+                    <div class="achievement-badge">
+                        <i class="fas fa-book me-2"></i>Bookworm
+                    </div>
+                    <div class="achievement-badge">
+                        <i class="fas fa-tasks me-2"></i>Assignment Master
+                    </div>
+                    <div class="achievement-badge">
+                        <i class="fas fa-chart-line me-2"></i>Consistent Progress
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Next Milestone</h6>
+                    <div class="progress-stat">
+                        <div class="progress-label">
+                            <span>Complete 5 Courses</span>
+                            <span>4/5</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 80%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Progress Chart
+    var progressCtx = document.getElementById('progressChart').getContext('2d');
+    var progressChart = new Chart(progressCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Overall Progress (%)',
+                data: [30, 45, 55, 65, 75, 82],
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            size: 14
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Course Distribution Chart
+    var courseCtx = document.getElementById('courseChart').getContext('2d');
+    var courseChart = new Chart(courseCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Python Programming', 'Web Development', 'Data Science', 'JavaScript Basics'],
+            datasets: [{
+                label: 'Courses',
+                data: [30, 25, 25, 20],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            size: 12
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

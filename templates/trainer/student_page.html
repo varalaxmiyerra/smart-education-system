@@ -1,0 +1,53 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Student Page - Trainer Panel{% endblock %}
+
+{% block page_title %}Student Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Students in Your Courses</h5>
+            </div>
+            <div class="card-body">
+                {% if students %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Enrolled Courses</th>
+<th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                    <tr>
+                                        <td>{{ student.student_id }}</td>
+                                        <td>{{ student.name }}</td>
+                                        <td>{{ student.email }}</td>
+                                        <td>
+                                            {% for course in student.enrolled_courses.all %}
+                                                <span class="badge bg-secondary">{{ course.name }}</span>
+                                            {% endfor %}
+                                        </td>
+                                        <td>
+                                            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>No students enrolled in your courses yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

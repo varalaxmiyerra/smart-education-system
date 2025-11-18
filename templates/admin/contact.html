@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Contact Info - Smart Education System{% endblock %}
+
+{% block page_title %}Contact Information{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>All Contact Messages</h5>
+            </div>
+            <div class="card-body">
+                {% if contacts %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for contact in contacts %}
+                                    <tr>
+                                        <td>{{ contact.name }}</td>
+                                        <td>{{ contact.email }}</td>
+                                        <td>{{ contact.message|truncatewords:10 }}</td>
+                                        <td>{{ contact.created_at|date:"M d, Y H:i" }}</td>
+                                        <td>
+                                            <a href="{% url 'admin_panel:reply_contact' contact.id %}" class="btn btn-sm btn-primary">Reply</a>
+                                            <a href="{% url 'admin_panel:delete_contact' contact.id %}" class="btn btn-sm btn-danger delete-btn">Delete</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>No contact messages found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

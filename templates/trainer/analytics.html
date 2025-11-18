@@ -1,0 +1,403 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Analytics - Trainer Panel{% endblock %}
+
+{% block page_title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    .stat-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .section-header {
+        border-bottom: 3px solid #085c43;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #085c43;
+    }
+    
+    .progress-stat {
+        margin-bottom: 20px;
+    }
+    
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+    }
+    
+    .progress {
+        height: 10px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Performance Statistics</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Your teaching performance metrics.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary mb-3">
+                            <div class="card-header">Total Students</div>
+                            <div class="card-body">
+                                <h5 class="card-title">120</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success mb-3">
+                            <div class="card-header">Courses</div>
+                            <div class="card-body">
+                                <h5 class="card-title">5</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning mb-3">
+                            <div class="card-header">Materials</div>
+                            <div class="card-body">
+                                <h5 class="card-title">24</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info mb-3">
+                            <div class="card-header">Avg. Rating</div>
+                            <div class="card-body">
+                                <h5 class="card-title">4.8/5</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line me-2"></i>Student Engagement</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Track student engagement over time.</p>
+                <div class="chart-container">
+                    <canvas id="engagementChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar me-2"></i>Course Performance</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Course ratings and performance metrics.</p>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-clipboard-list me-2"></i>Course Performance Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Python Programming</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 92%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Web Development</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 88%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>Data Science</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 95%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>JavaScript Basics</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 85%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-stat">
+                    <div class="progress-label">
+                        <span>AI Fundamentals</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 90%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-graduation-cap me-2"></i>Top Performing Students</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Highest performing students in your courses.</p>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Progress</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Alice Johnson</td>
+                                <td>Python Programming</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 95%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">A+</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Bob Smith</td>
+                                <td>Web Development</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 92%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">A</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Carol Davis</td>
+                                <td>Data Science</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 88%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">A-</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>David Wilson</td>
+                                <td>JavaScript Basics</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 85%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning">B+</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Eva Brown</td>
+                                <td>AI Fundamentals</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 82%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning">B</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5><i class="fas fa-comments me-2"></i>Student Feedback</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Overall Satisfaction</span>
+                    <span class="fw-bold">4.8/5</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" role="progressbar" style="width: 96%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Course Content Quality</span>
+                    <span class="fw-bold">4.9/5</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" role="progressbar" style="width: 98%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Teaching Effectiveness</span>
+                    <span class="fw-bold">4.7/5</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" role="progressbar" style="width: 94%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Recent Comments</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item border-0">"Excellent course content and clear explanations!"</li>
+                        <li class="list-group-item border-0">"The assignments really helped reinforce the concepts."</li>
+                        <li class="list-group-item border-0">"Great pacing and engaging materials."</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Engagement Chart
+    var engagementCtx = document.getElementById('engagementChart').getContext('2d');
+    var engagementChart = new Chart(engagementCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Student Engagement',
+                data: [65, 72, 78, 80, 85, 88],
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+
+    // Performance Chart
+    var performanceCtx = document.getElementById('performanceChart').getContext('2d');
+    var performanceChart = new Chart(performanceCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Python', 'Web Dev', 'Data Sci', 'JavaScript', 'AI Basics'],
+            datasets: [{
+                label: 'Course Ratings',
+                data: [4.9, 4.7, 4.8, 4.6, 4.9],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 5,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

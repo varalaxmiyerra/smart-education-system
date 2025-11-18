@@ -1,0 +1,66 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Notifications - Trainer Panel{% endblock %}
+
+{% block page_title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Your Notifications</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p>Stay updated with important announcements and messages.</p>
+                    <button class="btn btn-primary">Mark All as Read</button>
+                </div>
+                
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">New Course Assigned</h5>
+                            <small>2 hours ago</small>
+                        </div>
+                        <p class="mb-1">You have been assigned to teach the new "Advanced Python" course.</p>
+                        <small class="text-muted">From: Admin Team</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">System Maintenance</h5>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                        <p class="mb-1">Scheduled maintenance will occur this Sunday from 2:00 AM to 4:00 AM.</p>
+                        <small class="text-muted">From: Technical Team</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Student Feedback</h5>
+                            <small class="text-muted">2 days ago</small>
+                        </div>
+                        <p class="mb-1">You have received new feedback for your Python Programming course.</p>
+                        <small class="text-muted">From: Student Portal</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Upcoming Webinar</h5>
+                            <small class="text-muted">3 days ago</small>
+                        </div>
+                        <p class="mb-1">Join our webinar on "Effective Online Teaching Techniques" this Friday.</p>
+                        <small class="text-muted">From: Training Department</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Assignment Deadline</h5>
+                            <small class="text-muted">1 week ago</small>
+                        </div>
+                        <p class="mb-1">Reminder: Grade the submitted assignments for Web Development course.</p>
+                        <small class="text-muted">From: Admin Team</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

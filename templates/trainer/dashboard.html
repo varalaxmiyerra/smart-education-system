@@ -1,0 +1,244 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Dashboard - Trainer Panel{% endblock %}
+
+{% block page_title %}Trainer Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h5>Welcome, {{ trainer.name }}!</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Welcome to your trainer dashboard. Here you can manage your courses, students, and materials.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card stat-card text-white bg-primary mb-3">
+                            <div class="card-header">
+                                <i class="fas fa-book me-2"></i>Your Courses
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title stat-number">5</h5>
+                                <p class="card-text">Active courses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-card text-white bg-success mb-3">
+                            <div class="card-header">
+                                <i class="fas fa-user-graduate me-2"></i>Students
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title stat-number">120</h5>
+                                <p class="card-text">Total students</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-card text-white bg-warning mb-3">
+                            <div class="card-header">
+                                <i class="fas fa-file-alt me-2"></i>Materials
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title stat-number">24</h5>
+                                <p class="card-text">Uploaded materials</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="card stat-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line me-2"></i>Student Progress Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="progressChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-pie me-2"></i>Course Distribution</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="trainerCourseChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card stat-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-history me-2"></i>Recent Activities</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-feed">
+                                    <div class="feed-item">
+                                        <div class="feed-date">10 minutes ago</div>
+                                        <div class="feed-text">Uploaded new material for <strong>Python Programming</strong></div>
+                                    </div>
+                                    <div class="feed-item">
+                                        <div class="feed-date">2 hours ago</div>
+                                        <div class="feed-text">Started live session for <strong>Web Development</strong></div>
+                                    </div>
+                                    <div class="feed-item">
+                                        <div class="feed-date">1 day ago</div>
+                                        <div class="feed-text">Graded assignments for <strong>Data Science</strong></div>
+                                    </div>
+                                    <div class="feed-item">
+                                        <div class="feed-date">2 days ago</div>
+                                        <div class="feed-text">Added new video for <strong>JavaScript Basics</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card stat-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-calendar-alt me-2"></i>Upcoming Sessions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group">
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Python Programming</h6>
+                                            <small class="text-muted">Today, 2:00 PM</small>
+                                        </div>
+                                        <p class="mb-1">Live Session</p>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Web Development</h6>
+                                            <small class="text-muted">Tomorrow, 10:00 AM</small>
+                                        </div>
+                                        <p class="mb-1">Live Session</p>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Data Science</h6>
+                                            <small class="text-muted">Friday, 3:00 PM</small>
+                                        </div>
+                                        <p class="mb-1">Live Session</p>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">JavaScript Basics</h6>
+                                            <small class="text-muted">Next Week, 11:00 AM</small>
+                                        </div>
+                                        <p class="mb-1">Live Session</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Student Progress Chart
+    var progressCtx = document.getElementById('progressChart').getContext('2d');
+    var progressChart = new Chart(progressCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Python Programming', 'Web Development', 'Data Science', 'JavaScript Basics', 'AI Fundamentals'],
+            datasets: [{
+                label: 'Average Student Progress (%)',
+                data: [75, 68, 82, 60, 45],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            size: 14
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Course Distribution Chart
+    var trainerCourseCtx = document.getElementById('trainerCourseChart').getContext('2d');
+    var trainerCourseChart = new Chart(trainerCourseCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Python Programming', 'Web Development', 'Data Science'],
+            datasets: [{
+                label: 'Course Levels',
+                data: [2, 2, 1],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            size: 12
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

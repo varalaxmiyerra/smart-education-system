@@ -1,0 +1,93 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Profile - Trainer Panel{% endblock %}
+
+{% block page_title %}Trainer Profile{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profile Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <!-- Using the provided Cloudinary image URL -->
+                            <img src="https://res.cloudinary.com/ds3wuvkwo/image/upload/v1757430111/Screenshot_217_dys7md.png" alt="Profile" class="img-fluid rounded-circle profile-img mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                            <h4>{{ trainer.name }}</h4>
+                            <p class="text-muted">Trainer</p>
+                            <button class="btn btn-outline-primary">Change Photo</button>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h5>Account Details</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Trainer ID:</strong></td>
+                                <td>{{ trainer.trainer_id }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Name:</strong></td>
+                                <td>{{ trainer.name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>{{ trainer.email }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Subject:</strong></td>
+                                <td>{{ trainer.subject }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Experience:</strong></td>
+                                <td>{{ trainer.experience|default:"Not specified" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Courses Teaching:</strong></td>
+                                <td>
+                                    {% for course in trainer.course_set.all %}
+                                        <span class="badge bg-secondary">{{ course.name }}</span>
+                                    {% empty %}
+                                        <span class="text-muted">No courses assigned</span>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Last Login:</strong></td>
+                                <td>Today</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'trainer_panel:system_settings' %}" class="btn btn-primary">Update Profile</a>
+                            <a href="{% url 'accounts:logout' %}" class="btn btn-outline-secondary">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Uploaded new material for Python Programming course</li>
+                    <li class="list-group-item">Conducted live session for Web Development</li>
+                    <li class="list-group-item">Graded assignments for Data Science course</li>
+                    <li class="list-group-item">Updated course syllabus for JavaScript Basics</li>
+                    <li class="list-group-item">Added new video lecture for AI Fundamentals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

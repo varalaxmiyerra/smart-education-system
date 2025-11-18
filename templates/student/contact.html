@@ -1,0 +1,77 @@
+{% extends 'student/base.html' %}
+
+{% block title %}Contact Support - Student Panel{% endblock %}
+
+{% block page_title %}Contact Support{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Get in Touch with Our Support Team</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Need help? Reach out to our support team through the contact form below or use the direct contact information.</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Support Team</h5>
+                                <p class="card-text">For technical issues and general inquiries.</p>
+                                <ul class="list-unstyled">
+                                    <li><strong>Email:</strong> support@smartedu.com</li>
+                                    <li><strong>Phone:</strong> +1 (555) 123-4567</li>
+                                    <li><strong>Hours:</strong> Mon-Fri, 9:00 AM - 6:00 PM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Academic Advisors</h5>
+                                <p class="card-text">For course and academic guidance.</p>
+                                <ul class="list-unstyled">
+                                    <li><strong>Email:</strong> advisors@smartedu.com</li>
+                                    <li><strong>Phone:</strong> +1 (555) 456-7890</li>
+                                    <li><strong>Hours:</strong> Mon-Fri, 8:00 AM - 5:00 PM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Send a Message</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="contactName" name="name" value="{{ student.name }}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactEmail" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="contactEmail" name="email" value="{{ student.email }}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactSubject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="contactSubject" name="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="contactMessage" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

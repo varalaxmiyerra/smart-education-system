@@ -1,0 +1,157 @@
+{% extends 'student/base.html' %}
+
+{% block title %}Assignments - Student Panel{% endblock %}
+
+{% block page_title %}My Assignments{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Assignment Overview</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Track and manage all your course assignments in one place.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card text-white bg-primary mb-3">
+                            <div class="card-header">Total Assignments</div>
+                            <div class="card-body">
+                                <h5 class="card-title">12</h5>
+                                <p class="card-text">All assignments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-success mb-3">
+                            <div class="card-header">Completed</div>
+                            <div class="card-body">
+                                <h5 class="card-title">8</h5>
+                                <p class="card-text">Submitted assignments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-warning mb-3">
+                            <div class="card-header">Pending</div>
+                            <div class="card-body">
+                                <h5 class="card-title">4</h5>
+                                <p class="card-text">Due soon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Current Assignments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Assignment</th>
+                                        <th>Course</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Python Loops Exercise</td>
+                                        <td>Introduction to Programming</td>
+                                        <td>Nov 15, 2025</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <a href="#" class="btn btn-sm btn-primary">View</a>
+                                            <a href="#" class="btn btn-sm btn-success">Submit</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Database Design Project</td>
+                                        <td>Database Management</td>
+                                        <td>Nov 20, 2025</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <a href="#" class="btn btn-sm btn-primary">View</a>
+                                            <a href="#" class="btn btn-sm btn-success">Submit</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Web Development Quiz</td>
+                                        <td>Web Technologies</td>
+                                        <td>Nov 10, 2025</td>
+                                        <td><span class="badge bg-success">Submitted</span></td>
+                                        <td>
+                                            <a href="#" class="btn btn-sm btn-primary">View</a>
+                                            <a href="#" class="btn btn-sm btn-secondary disabled">Submit</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Machine Learning Basics</td>
+                                        <td>AI Fundamentals</td>
+                                        <td>Nov 25, 2025</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <a href="#" class="btn btn-sm btn-primary">View</a>
+                                            <a href="#" class="btn btn-sm btn-success">Submit</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Submitted Assignments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Assignment</th>
+                                        <th>Course</th>
+                                        <th>Submission Date</th>
+                                        <th>Grade</th>
+                                        <th>Feedback</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Web Development Quiz</td>
+                                        <td>Web Technologies</td>
+                                        <td>Nov 8, 2025</td>
+                                        <td>A-</td>
+                                        <td>Good work! Pay attention to CSS styling details.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>JavaScript Functions</td>
+                                        <td>Web Technologies</td>
+                                        <td>Nov 1, 2025</td>
+                                        <td>B+</td>
+                                        <td>Well done. Try to add more comments in your code.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SQL Queries Exercise</td>
+                                        <td>Database Management</td>
+                                        <td>Oct 25, 2025</td>
+                                        <td>A</td>
+                                        <td>Excellent work! All queries are correct and efficient.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Materials - Trainer Panel{% endblock %}
+
+{% block page_title %}Course Materials{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Teaching Materials</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p>Upload and manage materials for your courses.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadMaterialModal">Upload Material</button>
+                </div>
+                
+                {% if materials %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Course</th>
+                                    <th>File</th>
+                                    <th>Upload Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for material in materials %}
+                                    <tr>
+                                        <td>{{ material.title }}</td>
+                                        <td>{{ material.related_course.name }}</td>
+                                        <td><a href="{{ material.file.url }}" target="_blank">{{ material.file.name|truncatechars:30 }}</a></td>
+                                        <td>{{ material.upload_date|date:"M d, Y" }}</td>
+                                        <td>
+                                            {% if material.approved %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% else %}
+                                                <span class="badge bg-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{{ material.file.url }}" class="btn btn-sm btn-primary" target="_blank">Download</a>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>You haven't uploaded any materials yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Material Modal -->
+<div class="modal fade" id="uploadMaterialModal" tabindex="-1" aria-labelledby="uploadMaterialModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadMaterialModalLabel">Upload New Material</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="materialTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="materialTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="materialCourse" class="form-label">Course</label>
+                        <select class="form-select" id="materialCourse" required>
+                            <option value="">Select a course</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="materialFile" class="form-label">File</label>
+                        <input type="file" class="form-control" id="materialFile" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Upload</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

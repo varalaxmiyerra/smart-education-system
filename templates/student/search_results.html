@@ -1,0 +1,101 @@
+{% extends 'student/base.html' %}
+
+{% block title %}Search Results - Student Panel{% endblock %}
+
+{% block page_title %}Search Results{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Search Results for "{{ results.query }}"</h5>
+            </div>
+            <div class="card-body">
+                {% if results %}
+                    <!-- Courses Section -->
+                    {% if results.courses %}
+                    <div class="mb-5">
+                        <h4>Courses</h4>
+                        <div class="row">
+                            {% for course in results.courses %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ course.name }}</h5>
+                                        <p class="card-text">{{ course.description|truncatewords:20 }}</p>
+                                        <a href="{% url 'student_panel:courses' %}" class="btn btn-primary btn-sm">View Course</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Materials Section -->
+                    {% if results.materials %}
+                    <div class="mb-5">
+                        <h4>Learning Materials</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Course</th>
+                                        <th>Upload Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for material in results.materials %}
+                                    <tr>
+                                        <td>{{ material.title }}</td>
+                                        <td>{{ material.related_course.name }}</td>
+                                        <td>{{ material.upload_date|date:"M d, Y" }}</td>
+                                        <td>
+                                            <a href="{{ material.file.url }}" class="btn btn-sm btn-primary" target="_blank">Download</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Videos Section -->
+                    {% if results.videos %}
+                    <div class="mb-5">
+                        <h4>Videos</h4>
+                        <div class="row">
+                            {% for video in results.videos %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ video.title }}</h5>
+                                        <p class="card-text">Course: {{ video.course.name }}</p>
+                                        <a href="{{ video.video_link }}" class="btn btn-primary btn-sm" target="_blank">Watch Video</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if not results.courses and not results.materials and not results.videos %}
+                    <div class="text-center">
+                        <p>No results found for your search. Try different keywords.</p>
+                    </div>
+                    {% endif %}
+                {% else %}
+                <div class="text-center">
+                    <p>Please enter a search term to find courses, materials, and videos.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,314 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Analytics - Smart Education System{% endblock %}
+
+{% block page_title %}Analytics{% endblock %}
+
+{% block content %}
+<style>
+    .stat-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .section-header {
+        border-bottom: 3px solid #085c43;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #085c43;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Active User Statistics</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Current platform user engagement metrics.</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center stat-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Users</h5>
+                                <p class="stat-number display-4 text-primary">1,250</p>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar" role="progressbar" style="width: 85%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center stat-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Active Trainers</h5>
+                                <p class="stat-number display-4 text-success">42</p>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar" role="progressbar" style="width: 70%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center stat-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Active Students</h5>
+                                <p class="stat-number display-4 text-warning">1,208</p>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar" role="progressbar" style="width: 95%; background: linear-gradient(90deg, #085c43, #2b2c2c);" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">User Growth Analytics</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Track user registration and engagement trends over time.</p>
+                <div class="chart-container">
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Course Growth Analytics</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Monitor the expansion of course offerings over time.</p>
+                <div class="chart-container">
+                    <canvas id="courseGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Course Category Distribution</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Distribution of courses across different categories.</p>
+                <div class="chart-container">
+                    <canvas id="courseCategoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card">
+            <div class="card-header">
+                <h3 class="section-header mb-0">Top Performing Courses</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Highest rated courses on the platform.</p>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Category</th>
+                                <th>Rating</th>
+                                <th>Enrollments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Python Programming</td>
+                                <td>Programming</td>
+                                <td>
+                                    <span class="badge bg-success">4.9</span>
+                                </td>
+                                <td>1,250</td>
+                            </tr>
+                            <tr>
+                                <td>Web Development</td>
+                                <td>Web Development</td>
+                                <td>
+                                    <span class="badge bg-success">4.8</span>
+                                </td>
+                                <td>980</td>
+                            </tr>
+                            <tr>
+                                <td>Data Science</td>
+                                <td>Data Science</td>
+                                <td>
+                                    <span class="badge bg-success">4.7</span>
+                                </td>
+                                <td>875</td>
+                            </tr>
+                            <tr>
+                                <td>JavaScript Basics</td>
+                                <td>Programming</td>
+                                <td>
+                                    <span class="badge bg-warning">4.5</span>
+                                </td>
+                                <td>760</td>
+                            </tr>
+                            <tr>
+                                <td>Mobile Apps</td>
+                                <td>Mobile Apps</td>
+                                <td>
+                                    <span class="badge bg-warning">4.4</span>
+                                </td>
+                                <td>650</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Parse the data from the view
+    const usersData = JSON.parse('{{ users_data|escapejs }}');
+    const coursesData = JSON.parse('{{ courses_data|escapejs }}');
+    
+    // User Growth Chart
+    const userCtx = document.getElementById('userGrowthChart').getContext('2d');
+    const userGrowthChart = new Chart(userCtx, {
+        type: 'line',
+        data: {
+            labels: usersData.map(item => item.month),
+            datasets: [{
+                label: 'Total Users',
+                data: usersData.map(item => item.users),
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Course Growth Chart
+    const courseCtx = document.getElementById('courseGrowthChart').getContext('2d');
+    const courseGrowthChart = new Chart(courseCtx, {
+        type: 'bar',
+        data: {
+            labels: coursesData.map(item => item.month),
+            datasets: [{
+                label: 'Total Courses',
+                data: coursesData.map(item => item.courses),
+                backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Course Category Distribution Chart
+    const categoryCtx = document.getElementById('courseCategoryChart').getContext('2d');
+    const categoryChart = new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Programming', 'Data Science', 'Web Development', 'Mobile Apps', 'Design'],
+            datasets: [{
+                label: 'Course Categories',
+                data: [35, 20, 25, 10, 10],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        font: {
+                            size: 12
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
